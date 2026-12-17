@@ -123,6 +123,52 @@ func (ConversationMuteStatus) EnumDescriptor() ([]byte, []int) {
 	return file_client_proto_rawDescGZIP(), []int{1}
 }
 
+type AddParticipantToRCSGroupStatus int32
+
+const (
+	AddParticipantToRCSGroupStatus_ADD_PARTICIPANT_STATUS_UNKNOWN AddParticipantToRCSGroupStatus = 0
+	AddParticipantToRCSGroupStatus_ADD_PARTICIPANT_STATUS_SUCCESS AddParticipantToRCSGroupStatus = 1
+)
+
+// Enum value maps for AddParticipantToRCSGroupStatus.
+var (
+	AddParticipantToRCSGroupStatus_name = map[int32]string{
+		0: "ADD_PARTICIPANT_STATUS_UNKNOWN",
+		1: "ADD_PARTICIPANT_STATUS_SUCCESS",
+	}
+	AddParticipantToRCSGroupStatus_value = map[string]int32{
+		"ADD_PARTICIPANT_STATUS_UNKNOWN": 0,
+		"ADD_PARTICIPANT_STATUS_SUCCESS": 1,
+	}
+)
+
+func (x AddParticipantToRCSGroupStatus) Enum() *AddParticipantToRCSGroupStatus {
+	p := new(AddParticipantToRCSGroupStatus)
+	*p = x
+	return p
+}
+
+func (x AddParticipantToRCSGroupStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AddParticipantToRCSGroupStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_client_proto_enumTypes[2].Descriptor()
+}
+
+func (AddParticipantToRCSGroupStatus) Type() protoreflect.EnumType {
+	return &file_client_proto_enumTypes[2]
+}
+
+func (x AddParticipantToRCSGroupStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AddParticipantToRCSGroupStatus.Descriptor instead.
+func (AddParticipantToRCSGroupStatus) EnumDescriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{2}
+}
+
 type ListConversationsRequest_Folder int32
 
 const (
@@ -159,11 +205,11 @@ func (x ListConversationsRequest_Folder) String() string {
 }
 
 func (ListConversationsRequest_Folder) Descriptor() protoreflect.EnumDescriptor {
-	return file_client_proto_enumTypes[2].Descriptor()
+	return file_client_proto_enumTypes[3].Descriptor()
 }
 
 func (ListConversationsRequest_Folder) Type() protoreflect.EnumType {
-	return &file_client_proto_enumTypes[2]
+	return &file_client_proto_enumTypes[3]
 }
 
 func (x ListConversationsRequest_Folder) Number() protoreflect.EnumNumber {
@@ -208,11 +254,11 @@ func (x GetOrCreateConversationResponse_Status) String() string {
 }
 
 func (GetOrCreateConversationResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_client_proto_enumTypes[3].Descriptor()
+	return file_client_proto_enumTypes[4].Descriptor()
 }
 
 func (GetOrCreateConversationResponse_Status) Type() protoreflect.EnumType {
-	return &file_client_proto_enumTypes[3]
+	return &file_client_proto_enumTypes[4]
 }
 
 func (x GetOrCreateConversationResponse_Status) Number() protoreflect.EnumNumber {
@@ -263,11 +309,11 @@ func (x SendMessageResponse_Status) String() string {
 }
 
 func (SendMessageResponse_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_client_proto_enumTypes[4].Descriptor()
+	return file_client_proto_enumTypes[5].Descriptor()
 }
 
 func (SendMessageResponse_Status) Type() protoreflect.EnumType {
-	return &file_client_proto_enumTypes[4]
+	return &file_client_proto_enumTypes[5]
 }
 
 func (x SendMessageResponse_Status) Number() protoreflect.EnumNumber {
@@ -315,11 +361,11 @@ func (x SendReactionRequest_Action) String() string {
 }
 
 func (SendReactionRequest_Action) Descriptor() protoreflect.EnumDescriptor {
-	return file_client_proto_enumTypes[5].Descriptor()
+	return file_client_proto_enumTypes[6].Descriptor()
 }
 
 func (SendReactionRequest_Action) Type() protoreflect.EnumType {
-	return &file_client_proto_enumTypes[5]
+	return &file_client_proto_enumTypes[6]
 }
 
 func (x SendReactionRequest_Action) Number() protoreflect.EnumNumber {
@@ -3009,6 +3055,233 @@ func (*GetFullSizeImageResponse) Descriptor() ([]byte, []int) {
 	return file_client_proto_rawDescGZIP(), []int{49}
 }
 
+// ActionType_ADD_PARTICIPANT_TO_RCS_GROUP. Messages for Web sends one request per new member.
+type AddParticipantToRCSGroupRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationID string                 `protobuf:"bytes,2,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	Participant    *ContactNumber         `protobuf:"bytes,4,opt,name=participant,proto3" json:"participant,omitempty"`
+	SIMPayload     *SIMPayload            `protobuf:"bytes,5,opt,name=SIMPayload,proto3,oneof" json:"SIMPayload,omitempty"`
+	Field6         bool                   `protobuf:"varint,6,opt,name=field6,proto3" json:"field6,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AddParticipantToRCSGroupRequest) Reset() {
+	*x = AddParticipantToRCSGroupRequest{}
+	mi := &file_client_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddParticipantToRCSGroupRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddParticipantToRCSGroupRequest) ProtoMessage() {}
+
+func (x *AddParticipantToRCSGroupRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddParticipantToRCSGroupRequest.ProtoReflect.Descriptor instead.
+func (*AddParticipantToRCSGroupRequest) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *AddParticipantToRCSGroupRequest) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *AddParticipantToRCSGroupRequest) GetParticipant() *ContactNumber {
+	if x != nil {
+		return x.Participant
+	}
+	return nil
+}
+
+func (x *AddParticipantToRCSGroupRequest) GetSIMPayload() *SIMPayload {
+	if x != nil {
+		return x.SIMPayload
+	}
+	return nil
+}
+
+func (x *AddParticipantToRCSGroupRequest) GetField6() bool {
+	if x != nil {
+		return x.Field6
+	}
+	return false
+}
+
+type AddParticipantToRCSGroupResponse struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Status        AddParticipantToRCSGroupStatus `protobuf:"varint,2,opt,name=status,proto3,enum=client.AddParticipantToRCSGroupStatus" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddParticipantToRCSGroupResponse) Reset() {
+	*x = AddParticipantToRCSGroupResponse{}
+	mi := &file_client_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddParticipantToRCSGroupResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddParticipantToRCSGroupResponse) ProtoMessage() {}
+
+func (x *AddParticipantToRCSGroupResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddParticipantToRCSGroupResponse.ProtoReflect.Descriptor instead.
+func (*AddParticipantToRCSGroupResponse) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *AddParticipantToRCSGroupResponse) GetStatus() AddParticipantToRCSGroupStatus {
+	if x != nil {
+		return x.Status
+	}
+	return AddParticipantToRCSGroupStatus_ADD_PARTICIPANT_STATUS_UNKNOWN
+}
+
+// ActionType_GET_CONTACT_RCS_GROUP_STATUS. Messages for Web checks this before adding a member.
+type GetContactRCSGroupStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Contact       *ContactNumber         `protobuf:"bytes,1,opt,name=contact,proto3" json:"contact,omitempty"`
+	SIMPayload    *SIMPayload            `protobuf:"bytes,2,opt,name=SIMPayload,proto3,oneof" json:"SIMPayload,omitempty"`
+	Conversation  *SomeKindOfGroupID     `protobuf:"bytes,3,opt,name=conversation,proto3,oneof" json:"conversation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetContactRCSGroupStatusRequest) Reset() {
+	*x = GetContactRCSGroupStatusRequest{}
+	mi := &file_client_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetContactRCSGroupStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetContactRCSGroupStatusRequest) ProtoMessage() {}
+
+func (x *GetContactRCSGroupStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetContactRCSGroupStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetContactRCSGroupStatusRequest) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *GetContactRCSGroupStatusRequest) GetContact() *ContactNumber {
+	if x != nil {
+		return x.Contact
+	}
+	return nil
+}
+
+func (x *GetContactRCSGroupStatusRequest) GetSIMPayload() *SIMPayload {
+	if x != nil {
+		return x.SIMPayload
+	}
+	return nil
+}
+
+func (x *GetContactRCSGroupStatusRequest) GetConversation() *SomeKindOfGroupID {
+	if x != nil {
+		return x.Conversation
+	}
+	return nil
+}
+
+type GetContactRCSGroupStatusResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The web client treats the contact as addable only when both are true.
+	RCSEnabled    bool `protobuf:"varint,1,opt,name=RCSEnabled,proto3" json:"RCSEnabled,omitempty"`
+	GroupCapable  bool `protobuf:"varint,2,opt,name=groupCapable,proto3" json:"groupCapable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetContactRCSGroupStatusResponse) Reset() {
+	*x = GetContactRCSGroupStatusResponse{}
+	mi := &file_client_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetContactRCSGroupStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetContactRCSGroupStatusResponse) ProtoMessage() {}
+
+func (x *GetContactRCSGroupStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_client_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetContactRCSGroupStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetContactRCSGroupStatusResponse) Descriptor() ([]byte, []int) {
+	return file_client_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *GetContactRCSGroupStatusResponse) GetRCSEnabled() bool {
+	if x != nil {
+		return x.RCSEnabled
+	}
+	return false
+}
+
+func (x *GetContactRCSGroupStatusResponse) GetGroupCapable() bool {
+	if x != nil {
+		return x.GroupCapable
+	}
+	return false
+}
+
 type ReceiveMessagesRequest_UnknownEmptyObject1 struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -3017,7 +3290,7 @@ type ReceiveMessagesRequest_UnknownEmptyObject1 struct {
 
 func (x *ReceiveMessagesRequest_UnknownEmptyObject1) Reset() {
 	*x = ReceiveMessagesRequest_UnknownEmptyObject1{}
-	mi := &file_client_proto_msgTypes[50]
+	mi := &file_client_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3029,7 +3302,7 @@ func (x *ReceiveMessagesRequest_UnknownEmptyObject1) String() string {
 func (*ReceiveMessagesRequest_UnknownEmptyObject1) ProtoMessage() {}
 
 func (x *ReceiveMessagesRequest_UnknownEmptyObject1) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[50]
+	mi := &file_client_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3054,7 +3327,7 @@ type ReceiveMessagesRequest_UnknownEmptyObject2 struct {
 
 func (x *ReceiveMessagesRequest_UnknownEmptyObject2) Reset() {
 	*x = ReceiveMessagesRequest_UnknownEmptyObject2{}
-	mi := &file_client_proto_msgTypes[51]
+	mi := &file_client_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3066,7 +3339,7 @@ func (x *ReceiveMessagesRequest_UnknownEmptyObject2) String() string {
 func (*ReceiveMessagesRequest_UnknownEmptyObject2) ProtoMessage() {}
 
 func (x *ReceiveMessagesRequest_UnknownEmptyObject2) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[51]
+	mi := &file_client_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3099,7 +3372,7 @@ type AckMessageRequest_Message struct {
 
 func (x *AckMessageRequest_Message) Reset() {
 	*x = AckMessageRequest_Message{}
-	mi := &file_client_proto_msgTypes[52]
+	mi := &file_client_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3111,7 +3384,7 @@ func (x *AckMessageRequest_Message) String() string {
 func (*AckMessageRequest_Message) ProtoMessage() {}
 
 func (x *AckMessageRequest_Message) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[52]
+	mi := &file_client_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3152,7 +3425,7 @@ type GetThumbnailResponse_Thumbnail struct {
 
 func (x *GetThumbnailResponse_Thumbnail) Reset() {
 	*x = GetThumbnailResponse_Thumbnail{}
-	mi := &file_client_proto_msgTypes[53]
+	mi := &file_client_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3164,7 +3437,7 @@ func (x *GetThumbnailResponse_Thumbnail) String() string {
 func (*GetThumbnailResponse_Thumbnail) ProtoMessage() {}
 
 func (x *GetThumbnailResponse_Thumbnail) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[53]
+	mi := &file_client_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3203,7 +3476,7 @@ type ThumbnailData_MysteriousData struct {
 
 func (x *ThumbnailData_MysteriousData) Reset() {
 	*x = ThumbnailData_MysteriousData{}
-	mi := &file_client_proto_msgTypes[54]
+	mi := &file_client_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3215,7 +3488,7 @@ func (x *ThumbnailData_MysteriousData) String() string {
 func (*ThumbnailData_MysteriousData) ProtoMessage() {}
 
 func (x *ThumbnailData_MysteriousData) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[54]
+	mi := &file_client_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3248,7 +3521,7 @@ type TypingUpdateRequest_Data struct {
 
 func (x *TypingUpdateRequest_Data) Reset() {
 	*x = TypingUpdateRequest_Data{}
-	mi := &file_client_proto_msgTypes[55]
+	mi := &file_client_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3260,7 +3533,7 @@ func (x *TypingUpdateRequest_Data) String() string {
 func (*TypingUpdateRequest_Data) ProtoMessage() {}
 
 func (x *TypingUpdateRequest_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[55]
+	mi := &file_client_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3299,7 +3572,7 @@ type SettingsUpdateRequest_PushSettings struct {
 
 func (x *SettingsUpdateRequest_PushSettings) Reset() {
 	*x = SettingsUpdateRequest_PushSettings{}
-	mi := &file_client_proto_msgTypes[56]
+	mi := &file_client_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3311,7 +3584,7 @@ func (x *SettingsUpdateRequest_PushSettings) String() string {
 func (*SettingsUpdateRequest_PushSettings) ProtoMessage() {}
 
 func (x *SettingsUpdateRequest_PushSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_client_proto_msgTypes[56]
+	mi := &file_client_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3560,7 +3833,30 @@ const file_client_proto_rawDesc = "" +
 	"\x17GetFullSizeImageRequest\x12\x1c\n" +
 	"\tmessageID\x18\x01 \x01(\tR\tmessageID\x12(\n" +
 	"\x0factionMessageID\x18\x02 \x01(\tR\x0factionMessageID\"\x1a\n" +
-	"\x18GetFullSizeImageResponse*o\n" +
+	"\x18GetFullSizeImageResponse\"\xeb\x01\n" +
+	"\x1fAddParticipantToRCSGroupRequest\x12&\n" +
+	"\x0econversationID\x18\x02 \x01(\tR\x0econversationID\x12>\n" +
+	"\vparticipant\x18\x04 \x01(\v2\x1c.conversations.ContactNumberR\vparticipant\x129\n" +
+	"\n" +
+	"SIMPayload\x18\x05 \x01(\v2\x14.settings.SIMPayloadH\x00R\n" +
+	"SIMPayload\x88\x01\x01\x12\x16\n" +
+	"\x06field6\x18\x06 \x01(\bR\x06field6B\r\n" +
+	"\v_SIMPayload\"b\n" +
+	" AddParticipantToRCSGroupResponse\x12>\n" +
+	"\x06status\x18\x02 \x01(\x0e2&.client.AddParticipantToRCSGroupStatusR\x06status\"\xff\x01\n" +
+	"\x1fGetContactRCSGroupStatusRequest\x126\n" +
+	"\acontact\x18\x01 \x01(\v2\x1c.conversations.ContactNumberR\acontact\x129\n" +
+	"\n" +
+	"SIMPayload\x18\x02 \x01(\v2\x14.settings.SIMPayloadH\x00R\n" +
+	"SIMPayload\x88\x01\x01\x12I\n" +
+	"\fconversation\x18\x03 \x01(\v2 .conversations.SomeKindOfGroupIDH\x01R\fconversation\x88\x01\x01B\r\n" +
+	"\v_SIMPayloadB\x0f\n" +
+	"\r_conversation\"f\n" +
+	" GetContactRCSGroupStatusResponse\x12\x1e\n" +
+	"\n" +
+	"RCSEnabled\x18\x01 \x01(\bR\n" +
+	"RCSEnabled\x12\"\n" +
+	"\fgroupCapable\x18\x02 \x01(\bR\fgroupCapable*o\n" +
 	"\x18ConversationActionStatus\x12\x19\n" +
 	"\x15UNKNOWN_ACTION_STATUS\x10\x00\x12\n" +
 	"\n" +
@@ -3571,7 +3867,10 @@ const file_client_proto_rawDesc = "" +
 	"\x16ConversationMuteStatus\x12\n" +
 	"\n" +
 	"\x06UNMUTE\x10\x00\x12\b\n" +
-	"\x04MUTE\x10\x01B\fZ\n" +
+	"\x04MUTE\x10\x01*h\n" +
+	"\x1eAddParticipantToRCSGroupStatus\x12\"\n" +
+	"\x1eADD_PARTICIPANT_STATUS_UNKNOWN\x10\x00\x12\"\n" +
+	"\x1eADD_PARTICIPANT_STATUS_SUCCESS\x10\x01B\fZ\n" +
 	"../gmprotob\x06proto3"
 
 var (
@@ -3586,142 +3885,154 @@ func file_client_proto_rawDescGZIP() []byte {
 	return file_client_proto_rawDescData
 }
 
-var file_client_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
-var file_client_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
+var file_client_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_client_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
 var file_client_proto_goTypes = []any{
 	(ConversationActionStatus)(0),                      // 0: client.ConversationActionStatus
 	(ConversationMuteStatus)(0),                        // 1: client.ConversationMuteStatus
-	(ListConversationsRequest_Folder)(0),               // 2: client.ListConversationsRequest.Folder
-	(GetOrCreateConversationResponse_Status)(0),        // 3: client.GetOrCreateConversationResponse.Status
-	(SendMessageResponse_Status)(0),                    // 4: client.SendMessageResponse.Status
-	(SendReactionRequest_Action)(0),                    // 5: client.SendReactionRequest.Action
-	(*NotifyDittoActivityRequest)(nil),                 // 6: client.NotifyDittoActivityRequest
-	(*NotifyDittoActivityResponse)(nil),                // 7: client.NotifyDittoActivityResponse
-	(*ReceiveMessagesRequest)(nil),                     // 8: client.ReceiveMessagesRequest
-	(*MessageReadRequest)(nil),                         // 9: client.MessageReadRequest
-	(*AckMessageRequest)(nil),                          // 10: client.AckMessageRequest
-	(*DownloadAttachmentRequest)(nil),                  // 11: client.DownloadAttachmentRequest
-	(*AttachmentInfo)(nil),                             // 12: client.AttachmentInfo
-	(*StartMediaUploadRequest)(nil),                    // 13: client.StartMediaUploadRequest
-	(*UploadMediaResponse)(nil),                        // 14: client.UploadMediaResponse
-	(*UploadedMedia)(nil),                              // 15: client.UploadedMedia
-	(*GetThumbnailRequest)(nil),                        // 16: client.GetThumbnailRequest
-	(*GetThumbnailResponse)(nil),                       // 17: client.GetThumbnailResponse
-	(*ThumbnailData)(nil),                              // 18: client.ThumbnailData
-	(*Cursor)(nil),                                     // 19: client.Cursor
-	(*ListMessagesRequest)(nil),                        // 20: client.ListMessagesRequest
-	(*ListMessagesResponse)(nil),                       // 21: client.ListMessagesResponse
-	(*ListContactsRequest)(nil),                        // 22: client.ListContactsRequest
-	(*ListTopContactsRequest)(nil),                     // 23: client.ListTopContactsRequest
-	(*ListContactsResponse)(nil),                       // 24: client.ListContactsResponse
-	(*ListTopContactsResponse)(nil),                    // 25: client.ListTopContactsResponse
-	(*ListConversationsRequest)(nil),                   // 26: client.ListConversationsRequest
-	(*ListConversationsResponse)(nil),                  // 27: client.ListConversationsResponse
-	(*GetOrCreateConversationRequest)(nil),             // 28: client.GetOrCreateConversationRequest
-	(*GetOrCreateConversationResponse)(nil),            // 29: client.GetOrCreateConversationResponse
-	(*DeleteMessageRequest)(nil),                       // 30: client.DeleteMessageRequest
-	(*DeleteMessageResponse)(nil),                      // 31: client.DeleteMessageResponse
-	(*UpdateConversationRequest)(nil),                  // 32: client.UpdateConversationRequest
-	(*ConversationAction5)(nil),                        // 33: client.ConversationAction5
-	(*DeleteConversationData)(nil),                     // 34: client.DeleteConversationData
-	(*UpdateConversationData)(nil),                     // 35: client.UpdateConversationData
-	(*UpdateConversationResponse)(nil),                 // 36: client.UpdateConversationResponse
-	(*GetConversationTypeRequest)(nil),                 // 37: client.GetConversationTypeRequest
-	(*GetConversationTypeResponse)(nil),                // 38: client.GetConversationTypeResponse
-	(*GetConversationRequest)(nil),                     // 39: client.GetConversationRequest
-	(*GetConversationResponse)(nil),                    // 40: client.GetConversationResponse
-	(*OpenConversationRequest)(nil),                    // 41: client.OpenConversationRequest
-	(*PrepareOpenConversationRequest)(nil),             // 42: client.PrepareOpenConversationRequest
-	(*IsBugleDefaultResponse)(nil),                     // 43: client.IsBugleDefaultResponse
-	(*SendMessageRequest)(nil),                         // 44: client.SendMessageRequest
-	(*ReplyPayload)(nil),                               // 45: client.ReplyPayload
-	(*MessagePayload)(nil),                             // 46: client.MessagePayload
-	(*MessagePayloadContent)(nil),                      // 47: client.MessagePayloadContent
-	(*SendMessageResponse)(nil),                        // 48: client.SendMessageResponse
-	(*SendReactionRequest)(nil),                        // 49: client.SendReactionRequest
-	(*SendReactionResponse)(nil),                       // 50: client.SendReactionResponse
-	(*ResendMessageRequest)(nil),                       // 51: client.ResendMessageRequest
-	(*TypingUpdateRequest)(nil),                        // 52: client.TypingUpdateRequest
-	(*SettingsUpdateRequest)(nil),                      // 53: client.SettingsUpdateRequest
-	(*GetFullSizeImageRequest)(nil),                    // 54: client.GetFullSizeImageRequest
-	(*GetFullSizeImageResponse)(nil),                   // 55: client.GetFullSizeImageResponse
-	(*ReceiveMessagesRequest_UnknownEmptyObject1)(nil), // 56: client.ReceiveMessagesRequest.UnknownEmptyObject1
-	(*ReceiveMessagesRequest_UnknownEmptyObject2)(nil), // 57: client.ReceiveMessagesRequest.UnknownEmptyObject2
-	(*AckMessageRequest_Message)(nil),                  // 58: client.AckMessageRequest.Message
-	(*GetThumbnailResponse_Thumbnail)(nil),             // 59: client.GetThumbnailResponse.Thumbnail
-	(*ThumbnailData_MysteriousData)(nil),               // 60: client.ThumbnailData.MysteriousData
-	(*TypingUpdateRequest_Data)(nil),                   // 61: client.TypingUpdateRequest.Data
-	(*SettingsUpdateRequest_PushSettings)(nil),         // 62: client.SettingsUpdateRequest.PushSettings
-	(*AuthMessage)(nil),                                // 63: authentication.AuthMessage
-	(*EmptyArr)(nil),                                   // 64: util.EmptyArr
-	(*Device)(nil),                                     // 65: authentication.Device
-	(*Dimensions)(nil),                                 // 66: conversations.Dimensions
-	(*Message)(nil),                                    // 67: conversations.Message
-	(*Contact)(nil),                                    // 68: conversations.Contact
-	(*Conversation)(nil),                               // 69: conversations.Conversation
-	(*ContactNumber)(nil),                              // 70: conversations.ContactNumber
-	(ConversationStatus)(0),                            // 71: conversations.ConversationStatus
-	(*SIMPayload)(nil),                                 // 72: settings.SIMPayload
-	(*MessageInfo)(nil),                                // 73: conversations.MessageInfo
-	(*MessageContent)(nil),                             // 74: conversations.MessageContent
-	(*AccountChangeOrSomethingEvent)(nil),              // 75: events.AccountChangeOrSomethingEvent
-	(*ReactionData)(nil),                               // 76: conversations.ReactionData
+	(AddParticipantToRCSGroupStatus)(0),                // 2: client.AddParticipantToRCSGroupStatus
+	(ListConversationsRequest_Folder)(0),               // 3: client.ListConversationsRequest.Folder
+	(GetOrCreateConversationResponse_Status)(0),        // 4: client.GetOrCreateConversationResponse.Status
+	(SendMessageResponse_Status)(0),                    // 5: client.SendMessageResponse.Status
+	(SendReactionRequest_Action)(0),                    // 6: client.SendReactionRequest.Action
+	(*NotifyDittoActivityRequest)(nil),                 // 7: client.NotifyDittoActivityRequest
+	(*NotifyDittoActivityResponse)(nil),                // 8: client.NotifyDittoActivityResponse
+	(*ReceiveMessagesRequest)(nil),                     // 9: client.ReceiveMessagesRequest
+	(*MessageReadRequest)(nil),                         // 10: client.MessageReadRequest
+	(*AckMessageRequest)(nil),                          // 11: client.AckMessageRequest
+	(*DownloadAttachmentRequest)(nil),                  // 12: client.DownloadAttachmentRequest
+	(*AttachmentInfo)(nil),                             // 13: client.AttachmentInfo
+	(*StartMediaUploadRequest)(nil),                    // 14: client.StartMediaUploadRequest
+	(*UploadMediaResponse)(nil),                        // 15: client.UploadMediaResponse
+	(*UploadedMedia)(nil),                              // 16: client.UploadedMedia
+	(*GetThumbnailRequest)(nil),                        // 17: client.GetThumbnailRequest
+	(*GetThumbnailResponse)(nil),                       // 18: client.GetThumbnailResponse
+	(*ThumbnailData)(nil),                              // 19: client.ThumbnailData
+	(*Cursor)(nil),                                     // 20: client.Cursor
+	(*ListMessagesRequest)(nil),                        // 21: client.ListMessagesRequest
+	(*ListMessagesResponse)(nil),                       // 22: client.ListMessagesResponse
+	(*ListContactsRequest)(nil),                        // 23: client.ListContactsRequest
+	(*ListTopContactsRequest)(nil),                     // 24: client.ListTopContactsRequest
+	(*ListContactsResponse)(nil),                       // 25: client.ListContactsResponse
+	(*ListTopContactsResponse)(nil),                    // 26: client.ListTopContactsResponse
+	(*ListConversationsRequest)(nil),                   // 27: client.ListConversationsRequest
+	(*ListConversationsResponse)(nil),                  // 28: client.ListConversationsResponse
+	(*GetOrCreateConversationRequest)(nil),             // 29: client.GetOrCreateConversationRequest
+	(*GetOrCreateConversationResponse)(nil),            // 30: client.GetOrCreateConversationResponse
+	(*DeleteMessageRequest)(nil),                       // 31: client.DeleteMessageRequest
+	(*DeleteMessageResponse)(nil),                      // 32: client.DeleteMessageResponse
+	(*UpdateConversationRequest)(nil),                  // 33: client.UpdateConversationRequest
+	(*ConversationAction5)(nil),                        // 34: client.ConversationAction5
+	(*DeleteConversationData)(nil),                     // 35: client.DeleteConversationData
+	(*UpdateConversationData)(nil),                     // 36: client.UpdateConversationData
+	(*UpdateConversationResponse)(nil),                 // 37: client.UpdateConversationResponse
+	(*GetConversationTypeRequest)(nil),                 // 38: client.GetConversationTypeRequest
+	(*GetConversationTypeResponse)(nil),                // 39: client.GetConversationTypeResponse
+	(*GetConversationRequest)(nil),                     // 40: client.GetConversationRequest
+	(*GetConversationResponse)(nil),                    // 41: client.GetConversationResponse
+	(*OpenConversationRequest)(nil),                    // 42: client.OpenConversationRequest
+	(*PrepareOpenConversationRequest)(nil),             // 43: client.PrepareOpenConversationRequest
+	(*IsBugleDefaultResponse)(nil),                     // 44: client.IsBugleDefaultResponse
+	(*SendMessageRequest)(nil),                         // 45: client.SendMessageRequest
+	(*ReplyPayload)(nil),                               // 46: client.ReplyPayload
+	(*MessagePayload)(nil),                             // 47: client.MessagePayload
+	(*MessagePayloadContent)(nil),                      // 48: client.MessagePayloadContent
+	(*SendMessageResponse)(nil),                        // 49: client.SendMessageResponse
+	(*SendReactionRequest)(nil),                        // 50: client.SendReactionRequest
+	(*SendReactionResponse)(nil),                       // 51: client.SendReactionResponse
+	(*ResendMessageRequest)(nil),                       // 52: client.ResendMessageRequest
+	(*TypingUpdateRequest)(nil),                        // 53: client.TypingUpdateRequest
+	(*SettingsUpdateRequest)(nil),                      // 54: client.SettingsUpdateRequest
+	(*GetFullSizeImageRequest)(nil),                    // 55: client.GetFullSizeImageRequest
+	(*GetFullSizeImageResponse)(nil),                   // 56: client.GetFullSizeImageResponse
+	(*AddParticipantToRCSGroupRequest)(nil),            // 57: client.AddParticipantToRCSGroupRequest
+	(*AddParticipantToRCSGroupResponse)(nil),           // 58: client.AddParticipantToRCSGroupResponse
+	(*GetContactRCSGroupStatusRequest)(nil),            // 59: client.GetContactRCSGroupStatusRequest
+	(*GetContactRCSGroupStatusResponse)(nil),           // 60: client.GetContactRCSGroupStatusResponse
+	(*ReceiveMessagesRequest_UnknownEmptyObject1)(nil), // 61: client.ReceiveMessagesRequest.UnknownEmptyObject1
+	(*ReceiveMessagesRequest_UnknownEmptyObject2)(nil), // 62: client.ReceiveMessagesRequest.UnknownEmptyObject2
+	(*AckMessageRequest_Message)(nil),                  // 63: client.AckMessageRequest.Message
+	(*GetThumbnailResponse_Thumbnail)(nil),             // 64: client.GetThumbnailResponse.Thumbnail
+	(*ThumbnailData_MysteriousData)(nil),               // 65: client.ThumbnailData.MysteriousData
+	(*TypingUpdateRequest_Data)(nil),                   // 66: client.TypingUpdateRequest.Data
+	(*SettingsUpdateRequest_PushSettings)(nil),         // 67: client.SettingsUpdateRequest.PushSettings
+	(*AuthMessage)(nil),                                // 68: authentication.AuthMessage
+	(*EmptyArr)(nil),                                   // 69: util.EmptyArr
+	(*Device)(nil),                                     // 70: authentication.Device
+	(*Dimensions)(nil),                                 // 71: conversations.Dimensions
+	(*Message)(nil),                                    // 72: conversations.Message
+	(*Contact)(nil),                                    // 73: conversations.Contact
+	(*Conversation)(nil),                               // 74: conversations.Conversation
+	(*ContactNumber)(nil),                              // 75: conversations.ContactNumber
+	(ConversationStatus)(0),                            // 76: conversations.ConversationStatus
+	(*SIMPayload)(nil),                                 // 77: settings.SIMPayload
+	(*MessageInfo)(nil),                                // 78: conversations.MessageInfo
+	(*MessageContent)(nil),                             // 79: conversations.MessageContent
+	(*AccountChangeOrSomethingEvent)(nil),              // 80: events.AccountChangeOrSomethingEvent
+	(*ReactionData)(nil),                               // 81: conversations.ReactionData
+	(*SomeKindOfGroupID)(nil),                          // 82: conversations.SomeKindOfGroupID
 }
 var file_client_proto_depIdxs = []int32{
-	63, // 0: client.ReceiveMessagesRequest.auth:type_name -> authentication.AuthMessage
-	57, // 1: client.ReceiveMessagesRequest.unknown:type_name -> client.ReceiveMessagesRequest.UnknownEmptyObject2
-	63, // 2: client.AckMessageRequest.authData:type_name -> authentication.AuthMessage
-	64, // 3: client.AckMessageRequest.emptyArr:type_name -> util.EmptyArr
-	58, // 4: client.AckMessageRequest.acks:type_name -> client.AckMessageRequest.Message
-	12, // 5: client.DownloadAttachmentRequest.info:type_name -> client.AttachmentInfo
-	63, // 6: client.DownloadAttachmentRequest.authData:type_name -> authentication.AuthMessage
-	63, // 7: client.StartMediaUploadRequest.authData:type_name -> authentication.AuthMessage
-	65, // 8: client.StartMediaUploadRequest.mobile:type_name -> authentication.Device
-	15, // 9: client.UploadMediaResponse.media:type_name -> client.UploadedMedia
-	59, // 10: client.GetThumbnailResponse.thumbnail:type_name -> client.GetThumbnailResponse.Thumbnail
-	66, // 11: client.ThumbnailData.dimensions:type_name -> conversations.Dimensions
-	60, // 12: client.ThumbnailData.mysteriousData:type_name -> client.ThumbnailData.MysteriousData
-	19, // 13: client.ListMessagesRequest.cursor:type_name -> client.Cursor
-	67, // 14: client.ListMessagesResponse.messages:type_name -> conversations.Message
-	19, // 15: client.ListMessagesResponse.cursor:type_name -> client.Cursor
-	68, // 16: client.ListContactsResponse.contacts:type_name -> conversations.Contact
-	68, // 17: client.ListTopContactsResponse.contacts:type_name -> conversations.Contact
-	2,  // 18: client.ListConversationsRequest.folder:type_name -> client.ListConversationsRequest.Folder
-	19, // 19: client.ListConversationsRequest.cursor:type_name -> client.Cursor
-	69, // 20: client.ListConversationsResponse.conversations:type_name -> conversations.Conversation
-	19, // 21: client.ListConversationsResponse.cursor:type_name -> client.Cursor
-	70, // 22: client.GetOrCreateConversationRequest.numbers:type_name -> conversations.ContactNumber
-	69, // 23: client.GetOrCreateConversationResponse.conversation:type_name -> conversations.Conversation
-	3,  // 24: client.GetOrCreateConversationResponse.status:type_name -> client.GetOrCreateConversationResponse.Status
+	68, // 0: client.ReceiveMessagesRequest.auth:type_name -> authentication.AuthMessage
+	62, // 1: client.ReceiveMessagesRequest.unknown:type_name -> client.ReceiveMessagesRequest.UnknownEmptyObject2
+	68, // 2: client.AckMessageRequest.authData:type_name -> authentication.AuthMessage
+	69, // 3: client.AckMessageRequest.emptyArr:type_name -> util.EmptyArr
+	63, // 4: client.AckMessageRequest.acks:type_name -> client.AckMessageRequest.Message
+	13, // 5: client.DownloadAttachmentRequest.info:type_name -> client.AttachmentInfo
+	68, // 6: client.DownloadAttachmentRequest.authData:type_name -> authentication.AuthMessage
+	68, // 7: client.StartMediaUploadRequest.authData:type_name -> authentication.AuthMessage
+	70, // 8: client.StartMediaUploadRequest.mobile:type_name -> authentication.Device
+	16, // 9: client.UploadMediaResponse.media:type_name -> client.UploadedMedia
+	64, // 10: client.GetThumbnailResponse.thumbnail:type_name -> client.GetThumbnailResponse.Thumbnail
+	71, // 11: client.ThumbnailData.dimensions:type_name -> conversations.Dimensions
+	65, // 12: client.ThumbnailData.mysteriousData:type_name -> client.ThumbnailData.MysteriousData
+	20, // 13: client.ListMessagesRequest.cursor:type_name -> client.Cursor
+	72, // 14: client.ListMessagesResponse.messages:type_name -> conversations.Message
+	20, // 15: client.ListMessagesResponse.cursor:type_name -> client.Cursor
+	73, // 16: client.ListContactsResponse.contacts:type_name -> conversations.Contact
+	73, // 17: client.ListTopContactsResponse.contacts:type_name -> conversations.Contact
+	3,  // 18: client.ListConversationsRequest.folder:type_name -> client.ListConversationsRequest.Folder
+	20, // 19: client.ListConversationsRequest.cursor:type_name -> client.Cursor
+	74, // 20: client.ListConversationsResponse.conversations:type_name -> conversations.Conversation
+	20, // 21: client.ListConversationsResponse.cursor:type_name -> client.Cursor
+	75, // 22: client.GetOrCreateConversationRequest.numbers:type_name -> conversations.ContactNumber
+	74, // 23: client.GetOrCreateConversationResponse.conversation:type_name -> conversations.Conversation
+	4,  // 24: client.GetOrCreateConversationResponse.status:type_name -> client.GetOrCreateConversationResponse.Status
 	0,  // 25: client.UpdateConversationRequest.action:type_name -> client.ConversationActionStatus
-	33, // 26: client.UpdateConversationRequest.action5:type_name -> client.ConversationAction5
-	34, // 27: client.UpdateConversationRequest.deleteData:type_name -> client.DeleteConversationData
-	35, // 28: client.UpdateConversationRequest.updateData:type_name -> client.UpdateConversationData
-	71, // 29: client.UpdateConversationData.status:type_name -> conversations.ConversationStatus
+	34, // 26: client.UpdateConversationRequest.action5:type_name -> client.ConversationAction5
+	35, // 27: client.UpdateConversationRequest.deleteData:type_name -> client.DeleteConversationData
+	36, // 28: client.UpdateConversationRequest.updateData:type_name -> client.UpdateConversationData
+	76, // 29: client.UpdateConversationData.status:type_name -> conversations.ConversationStatus
 	1,  // 30: client.UpdateConversationData.mute:type_name -> client.ConversationMuteStatus
-	69, // 31: client.GetConversationResponse.conversation:type_name -> conversations.Conversation
-	46, // 32: client.SendMessageRequest.messagePayload:type_name -> client.MessagePayload
-	72, // 33: client.SendMessageRequest.SIMPayload:type_name -> settings.SIMPayload
-	45, // 34: client.SendMessageRequest.reply:type_name -> client.ReplyPayload
-	47, // 35: client.MessagePayload.messagePayloadContent:type_name -> client.MessagePayloadContent
-	73, // 36: client.MessagePayload.messageInfo:type_name -> conversations.MessageInfo
-	74, // 37: client.MessagePayloadContent.messageContent:type_name -> conversations.MessageContent
-	75, // 38: client.SendMessageResponse.googleAccountSwitch:type_name -> events.AccountChangeOrSomethingEvent
-	4,  // 39: client.SendMessageResponse.status:type_name -> client.SendMessageResponse.Status
-	76, // 40: client.SendReactionRequest.reactionData:type_name -> conversations.ReactionData
-	5,  // 41: client.SendReactionRequest.action:type_name -> client.SendReactionRequest.Action
-	72, // 42: client.SendReactionRequest.SIMPayload:type_name -> settings.SIMPayload
-	61, // 43: client.TypingUpdateRequest.data:type_name -> client.TypingUpdateRequest.Data
-	72, // 44: client.TypingUpdateRequest.SIMPayload:type_name -> settings.SIMPayload
-	62, // 45: client.SettingsUpdateRequest.pushSettings:type_name -> client.SettingsUpdateRequest.PushSettings
-	56, // 46: client.ReceiveMessagesRequest.UnknownEmptyObject2.unknown:type_name -> client.ReceiveMessagesRequest.UnknownEmptyObject1
-	65, // 47: client.AckMessageRequest.Message.device:type_name -> authentication.Device
-	18, // 48: client.GetThumbnailResponse.Thumbnail.data:type_name -> client.ThumbnailData
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	74, // 31: client.GetConversationResponse.conversation:type_name -> conversations.Conversation
+	47, // 32: client.SendMessageRequest.messagePayload:type_name -> client.MessagePayload
+	77, // 33: client.SendMessageRequest.SIMPayload:type_name -> settings.SIMPayload
+	46, // 34: client.SendMessageRequest.reply:type_name -> client.ReplyPayload
+	48, // 35: client.MessagePayload.messagePayloadContent:type_name -> client.MessagePayloadContent
+	78, // 36: client.MessagePayload.messageInfo:type_name -> conversations.MessageInfo
+	79, // 37: client.MessagePayloadContent.messageContent:type_name -> conversations.MessageContent
+	80, // 38: client.SendMessageResponse.googleAccountSwitch:type_name -> events.AccountChangeOrSomethingEvent
+	5,  // 39: client.SendMessageResponse.status:type_name -> client.SendMessageResponse.Status
+	81, // 40: client.SendReactionRequest.reactionData:type_name -> conversations.ReactionData
+	6,  // 41: client.SendReactionRequest.action:type_name -> client.SendReactionRequest.Action
+	77, // 42: client.SendReactionRequest.SIMPayload:type_name -> settings.SIMPayload
+	66, // 43: client.TypingUpdateRequest.data:type_name -> client.TypingUpdateRequest.Data
+	77, // 44: client.TypingUpdateRequest.SIMPayload:type_name -> settings.SIMPayload
+	67, // 45: client.SettingsUpdateRequest.pushSettings:type_name -> client.SettingsUpdateRequest.PushSettings
+	75, // 46: client.AddParticipantToRCSGroupRequest.participant:type_name -> conversations.ContactNumber
+	77, // 47: client.AddParticipantToRCSGroupRequest.SIMPayload:type_name -> settings.SIMPayload
+	2,  // 48: client.AddParticipantToRCSGroupResponse.status:type_name -> client.AddParticipantToRCSGroupStatus
+	75, // 49: client.GetContactRCSGroupStatusRequest.contact:type_name -> conversations.ContactNumber
+	77, // 50: client.GetContactRCSGroupStatusRequest.SIMPayload:type_name -> settings.SIMPayload
+	82, // 51: client.GetContactRCSGroupStatusRequest.conversation:type_name -> conversations.SomeKindOfGroupID
+	61, // 52: client.ReceiveMessagesRequest.UnknownEmptyObject2.unknown:type_name -> client.ReceiveMessagesRequest.UnknownEmptyObject1
+	70, // 53: client.AckMessageRequest.Message.device:type_name -> authentication.Device
+	19, // 54: client.GetThumbnailResponse.Thumbnail.data:type_name -> client.ThumbnailData
+	55, // [55:55] is the sub-list for method output_type
+	55, // [55:55] is the sub-list for method input_type
+	55, // [55:55] is the sub-list for extension type_name
+	55, // [55:55] is the sub-list for extension extendee
+	0,  // [0:55] is the sub-list for field type_name
 }
 
 func init() { file_client_proto_init() }
@@ -3746,13 +4057,15 @@ func file_client_proto_init() {
 		(*UpdateConversationData_Status)(nil),
 		(*UpdateConversationData_Mute)(nil),
 	}
+	file_client_proto_msgTypes[50].OneofWrappers = []any{}
+	file_client_proto_msgTypes[52].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_client_proto_rawDesc), len(file_client_proto_rawDesc)),
-			NumEnums:      6,
-			NumMessages:   57,
+			NumEnums:      7,
+			NumMessages:   61,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

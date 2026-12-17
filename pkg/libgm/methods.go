@@ -104,6 +104,16 @@ func (c *Client) UpdateConversation(payload *gmproto.UpdateConversationRequest) 
 	return typedResponse[*gmproto.UpdateConversationResponse](c.sessionHandler.sendMessage(actionType, payload))
 }
 
+func (c *Client) GetContactRCSGroupStatus(payload *gmproto.GetContactRCSGroupStatusRequest) (*gmproto.GetContactRCSGroupStatusResponse, error) {
+	actionType := gmproto.ActionType_GET_CONTACT_RCS_GROUP_STATUS
+	return typedResponse[*gmproto.GetContactRCSGroupStatusResponse](c.sessionHandler.sendMessage(actionType, payload))
+}
+
+func (c *Client) AddParticipantToRCSGroup(payload *gmproto.AddParticipantToRCSGroupRequest) (*gmproto.AddParticipantToRCSGroupResponse, error) {
+	actionType := gmproto.ActionType_ADD_PARTICIPANT_TO_RCS_GROUP
+	return typedResponse[*gmproto.AddParticipantToRCSGroupResponse](c.sessionHandler.sendMessage(actionType, payload))
+}
+
 func (c *Client) SendReaction(payload *gmproto.SendReactionRequest) (*gmproto.SendReactionResponse, error) {
 	actionType := gmproto.ActionType_SEND_REACTION
 	return typedResponse[*gmproto.SendReactionResponse](c.sessionHandler.sendMessage(actionType, payload))

@@ -190,7 +190,7 @@ message ConversationAction5 {
 
 message DeleteConversationData {
     string conversationID = 1;
-    optional string phone = 3;
+    string phone = 3;
 }
 
 message UpdateConversationData {
@@ -347,4 +347,34 @@ message GetFullSizeImageRequest {
 
 message GetFullSizeImageResponse {
 
+}
+
+// ActionType_ADD_PARTICIPANT_TO_RCS_GROUP. Messages for Web sends one request per new member.
+message AddParticipantToRCSGroupRequest {
+    string conversationID = 2;
+    conversations.ContactNumber participant = 4;
+    optional settings.SIMPayload SIMPayload = 5;
+    bool field6 = 6;
+}
+
+enum AddParticipantToRCSGroupStatus {
+    ADD_PARTICIPANT_STATUS_UNKNOWN = 0;
+    ADD_PARTICIPANT_STATUS_SUCCESS = 1;
+}
+
+message AddParticipantToRCSGroupResponse {
+    AddParticipantToRCSGroupStatus status = 2;
+}
+
+// ActionType_GET_CONTACT_RCS_GROUP_STATUS. Messages for Web checks this before adding a member.
+message GetContactRCSGroupStatusRequest {
+    conversations.ContactNumber contact = 1;
+    optional settings.SIMPayload SIMPayload = 2;
+    optional conversations.SomeKindOfGroupID conversation = 3;
+}
+
+message GetContactRCSGroupStatusResponse {
+    // The web client treats the contact as addable only when both are true.
+    bool RCSEnabled = 1;
+    bool groupCapable = 2;
 }
